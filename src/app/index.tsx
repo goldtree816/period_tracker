@@ -1,13 +1,11 @@
+
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { schedulePeriodReminder } from "@/utils/notification";
-import mobileAds, {
-  BannerAd,
-  BannerAdSize,
-} from "react-native-google-mobile-ads";
+import AdBanner from "@/components/AdBanner.native";
 
 const PROFILE_STORAGE_KEY = "@period-cycle/profile";
 const MARKED_DAYS_STORAGE_KEY = "@period-cycle/marked-days";
@@ -68,7 +66,6 @@ function getDayNumber(date: Date) {
     Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000
   );
 }
-
 function getDateKey(date: Date) {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 }
@@ -151,18 +148,6 @@ function formatMonth(year: number, month: number) {
 }
 
 export default function HomeScreen() {
-  // Initialize Google Mobile Ads once when the Home screen mounts.
-  useEffect(() => {
-    mobileAds()
-      .initialize()
-      .then(() => {
-        console.log("Google Mobile Ads initialized");
-      })
-      .catch((error) => {
-        console.error("AdMob initialization failed:", error);
-      });
-  }, []);
-
   // Personalized greeting
   const [profileName, setProfileName] = useState("");
   const [greeting, setGreeting] = useState(getGreeting());
@@ -185,8 +170,7 @@ export default function HomeScreen() {
   >({});
   const [markedDaysLoaded, setMarkedDaysLoaded] = useState(false);
 
-  // Restore calendar markings so the predicted period date stays consistent
-  // after the app is closed and opened again.
+  // Restore calendar markings
   useEffect(() => {
     let isMounted = true;
 
@@ -232,7 +216,7 @@ export default function HomeScreen() {
     };
   }, []);
 
-  // Save calendar markings whenever they change.
+  // Save calendar markings
   useEffect(() => {
     if (!markedDaysLoaded) return;
 
@@ -700,21 +684,7 @@ export default function HomeScreen() {
       </ScrollView>
 
       {/* Google AdMob Test Banner */}
-      <View style={styles.adContainer}>
-        <BannerAd
-          unitId="ca-app-pub-3940256099942544/6300978111"
-          size={BannerAdSize.BANNER}
-          requestOptions={{
-            requestNonPersonalizedAdsOnly: true,
-          }}
-          onAdLoaded={() => {
-            console.log("AdMob banner loaded successfully");
-          }}
-          onAdFailedToLoad={(error) => {
-            console.error("AdMob banner failed:", error);
-          }}
-        />
-      </View>
+      <AdBanner />
     </SafeAreaView>
   );
 }
@@ -1159,16 +1129,5 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 13,
     fontWeight: "700",
-  },
-
-  // Google AdMob Banner
-  adContainer: {
-    width: "100%",
-    minHeight: 50,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#FFFFFF",
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: "#F0E5EB",
   },
 });

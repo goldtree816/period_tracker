@@ -1,7 +1,7 @@
 
 {
-  "expo": {
-    "name": "period-cycle",
+  "expo": { 
+    "name": "Period Tracker",
     "slug": "period-cycle",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -44,9 +44,8 @@
       [
         "react-native-google-mobile-ads",
         {
-          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
-          "iosAppId": "ca-app-pub-3940256099942544~1458002511"
-        }
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713"
+                }
       ],
       "expo-image",
       "expo-status-bar",
