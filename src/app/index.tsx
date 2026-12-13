@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { schedulePeriodReminder } from "@/utils/notification";
-
+import BannerAdComponent from '../components/Ads.native';
+import Ads from "../components/Ads.native";
 const PROFILE_STORAGE_KEY = "@period-cycle/profile";
 const MARKED_DAYS_STORAGE_KEY = "@period-cycle/marked-days";
 
@@ -668,8 +669,14 @@ export default function HomeScreen() {
             <Text style={styles.saveButtonText}>
               {checkInSaved ? "Saved" : "Save"}
             </Text>
+        
           </Pressable>
         </View>
+
+        <View style={{ alignItems: "center", marginTop: 15, marginBottom: 10 }}>
+          <Ads /> 
+        </View>
+          
       </ScrollView>
     </SafeAreaView>
   );

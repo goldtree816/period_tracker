@@ -1,18 +1,15 @@
-
 {
   "expo": {
-    "name": "period-cycle",
+    "name": "Period Tracker",
     "slug": "period-cycle",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "periodcycle",
     "userInterfaceStyle": "automatic",
-
     "ios": {
       "icon": "./assets/images/icon.png"
     },
-
     "android": {
       "package": "com.ruptamrakarsteam.periodcycle",
       "adaptiveIcon": {
@@ -22,13 +19,21 @@
       },
       "predictiveBackGestureEnabled": false
     },
-
     "web": {
-      "output": "server",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
-
     "plugins": [
+
+      [
+  "expo-build-properties",
+  {
+    "android": {
+      "enableMinifyInReleaseBuilds": false,
+      "enableShrinkResourcesInReleaseBuilds": false
+    }
+  }
+],
       "expo-router",
       [
         "expo-image-picker",
@@ -47,20 +52,21 @@
       ],
       "expo-image",
       "expo-status-bar",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-9796516490923072~4401402011"
+        }
+      ],
+      "expo-build-properties"
     ],
-
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
     },
-
     "extra": {
-      "router": {
-        "asyncRoutes": {
-          "web": true
-        }
-      },
+      "router": {},
       "eas": {
         "projectId": "7b119297-b408-45c1-9b98-609ef339af7b"
       }
