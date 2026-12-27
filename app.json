@@ -55,7 +55,7 @@
       [
         "react-native-google-mobile-ads",
         {
-          "androidAppId": "ca-app-pub-9796516490923072~4401402011"
+          "androidAppId": "ca-app-pub-6741963315615698~3223975733"
         }
       ]
     ],
@@ -64,10 +64,15 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {},
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
       "eas": {
-        "projectId": "7b119297-b408-45c1-9b98-609ef339af7b"
+        "projectId": "7a48b0c3-ecad-41c9-8f0f-402c495d8c31"
       }
-    }
+    },
+    "owner": "swornimmaharjan"
   }
 }
