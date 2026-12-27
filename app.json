@@ -2,7 +2,7 @@
   "expo": {
     "name": "Period Tracker",
     "slug": "period-cycle",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "periodcycle",
@@ -24,16 +24,15 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-
       [
-  "expo-build-properties",
-  {
-    "android": {
-      "enableMinifyInReleaseBuilds": false,
-      "enableShrinkResourcesInReleaseBuilds": false
-    }
-  }
-],
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": false
+          }
+        }
+      ],
       "expo-router",
       [
         "expo-image-picker",
@@ -58,8 +57,7 @@
         {
           "androidAppId": "ca-app-pub-9796516490923072~4401402011"
         }
-      ],
-      "expo-build-properties"
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
